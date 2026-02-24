@@ -1,0 +1,73 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+manage orders
+
+{% endblock title %}
+
+
+{% block content %}
+
+<h2 class="mt-4">Manage Orders</h2>
+<form action="{{url_for('dashboard.manage_orders')}}" class="my-4 form-inline">
+    <div class="form-group">
+        <input type="search" name="search" class="form-control">
+        <button class="btn btn-danger">search</button>
+    </div>
+</form>
+<a href="{{url_for('dashboard.export_orders')}}" class=" btn btn-warning mb-5">export orders</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Status</th>
+            <th>update</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{order['id']}}</td>
+            <td>{{order['status']}}</td>
+            <td><a href="{{url_for('dashboard.update_order_status',id=order['id'])}}">update status</a></td>
+        </tr>
+
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+<!-- pagination -->
+<ul class="list-unstyled col-12 d-flex justify-content-center pagination">
+    <!-- previous -->
+    <li {% if page==1 %} disabled {% endif %}>
+        <a href="?page={{page - 1}}{% if search %}
+                &search={{search}}
+                  
+                {% endif %}">Previous</a>
+    </li>
+
+
+    <!-- pages -->
+    {% for p in range(1,total_pages + 1) %}
+    <li {% if p==page %} activate {% endif %}>
+        <a href="?page={{p}}{% if search %}
+                &search={{search}}
+                  
+                {% endif %}">{{p}}</a>
+    </li>
+
+    {% endfor %}
+
+    <li {% if page==total_pages %} disabled {% endif %}>
+        <a href="?page={{page + 1 }}{% if search %}
+                &search={{search}}
+                {% endif %}">Next</a>
+    </li>
+
+</ul>
+
+
+
+{% endblock %}

@@ -1,0 +1,15 @@
+[project]
+name = "bookstore"
+version = "1.0.0"
+description = "A basic bookstore built with flask using the official flask docs file structure for teaching purpose."
+dependencies = [
+    
+    "Flask",
+    "flask-session",
+    "flask-wtf",
+    "pillow",
+]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"

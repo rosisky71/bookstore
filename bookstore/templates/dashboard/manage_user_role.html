@@ -1,0 +1,83 @@
+{% extends "dashboard_base.html" %}
+{% block title %}
+manage user role
+
+{% endblock title %}
+
+{% block content %}
+
+
+<div class="card mt-3">
+
+
+
+    <div class="card-body">
+        <form action="{{url_for('dashboard.manage_user_role')}}" class="mb-4">
+            <div class="form-group">
+                <input type="search" name="search_user" autofocus placeholder="search user">
+                <button class="btn btn-danger">search</button>
+            </div>
+
+        </form>
+
+
+        {% if user %}
+        <div class="row">
+            <div class="col-3 text-end">
+                username:
+            </div>
+            <div class="col-9 text-start">
+                {{user['username']}}
+            </div>
+            <div class="col-3 text-end">
+                email:
+            </div>
+            <div class="col-9 ">
+                {{user['email']}}
+            </div>
+            <div class="col-3 text-end">
+                current role:
+            </div>
+            <div class="col-9 ">
+                {{user['role']}}
+            </div>
+            <div class="col-3 text-end">
+                new role:
+            </div>
+            <div class="col-9 ">
+                <form method="post" action="{{url_for('dashboard.manage_user_role')}}">
+                    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+                    <div class="form-group">
+                        <select name="role" class="form-control">
+                            <option value="admin">admin</option>
+                            <option value="staff">staff</option>
+                            <option value="user">user</option>
+                        </select>
+                        <input type="hidden" name="id" value="{{user['id']}}">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-danger" formaction="">update</button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+</div>
+</div>
+
+{% endblock %}

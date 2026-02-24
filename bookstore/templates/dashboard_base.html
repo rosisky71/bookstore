@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}
+dashboard
+
+{% endblock title %}
+
+{% block main %}
+
+<div class="container">
+    <div class="row">
+        <h1 class="col-12 account">my account</h1>
+        <aside class="col-2 " id="dashboard">
+            <ul class="list-unstyled">
+                <li><a href="{{url_for('dashboard.dashboard')}}">Dashboard</a></li>
+                <li><a href="{{url_for('dashboard.orders')}}">Orders</a></li>
+                <li><a href="{{url_for('dashboard.change_password')}}">Change Password</a></li>
+                <li><a href="{{url_for('dashboard.settings')}}">Settings</a></li>
+                {% if g.user['role'] == 'admin' or 'staff' %}
+                <li><a href="{{url_for('book.create')}}">create</a></li>
+                <li><a href="{{url_for('book.update')}}">update</a></li>
+                <li><a href="{{url_for('dashboard.manage_orders')}}">manage orders</a></li>
+                {% if g.user['role'] == 'admin' %}
+                <li><a href="{{url_for('dashboard.manage_user_role')}}">manage Users Role</a></li>
+
+                {% endif %}
+                {% endif %}
+                <li><a href="{{url_for('auth.logout')}}">Logout</a></li>
+            </ul>
+
+        </aside>
+        <section class=" col-10 dashboard_content">
+            {% block content %}
+
+    </div>
+
+    {% endblock %}
+
+    </section>
+</div>
+
+
+{% endblock main %}

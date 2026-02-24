@@ -1,0 +1,44 @@
+{% extends "dashboard_base.html" %}
+
+
+{% block title %}
+orders
+
+{% endblock title %}
+
+{% block content %}
+
+<h2 class="mt-4">Order History</h2>
+
+<div class="card mt-3">
+    <div class="card-body table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Items</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if orders %}
+                {% for order in orders %}
+                <tr>
+                    <td>#{{order['id']}}</td>
+                    <td>{{order['items']}}</td>
+                    <td>{{order['date']}}</td>
+                    <td>{{order['status']}}</td>
+                    <td>${{'%.2f'|format(order['total'])}}</td>
+                </tr>
+
+                {% endfor %}
+
+
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

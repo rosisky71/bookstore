@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+login
+
+{% endblock title %}
+
+
+
+{% block main %}
+<h1>edit book</h1>
+{% if title %}
+<p class="text-success">{{title}} was successfully deleted</p>
+
+{% endif %}
+
+{% if updated_book %}
+<h5 class="text-success">{{updated_book}}</h5>
+{% endif %}
+
+{% if delete_message %}
+<h5 class="text-success">{{delete_message}}</h5>
+{% endif %}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        {% if g.user['role']=='admin' %}
+        <tr>
+            <th scope="row">{{loop.index}}</th>
+            <td>{{book.title}}</td>
+            <td>
+
+                <form action="{{url_for('book.delete')}}" class="d-inline-block" method="post">
+                    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+                    <input type="hidden" name="id" value="{{book['id']}}">
+                    <input type="hidden" name="title" value="{{book['title']}}">
+                    <button class="btn btn-primary">delete</button>
+
+                </form> |
+
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-toggle="modal"
+                    data-target="#exampleModal{{loop.index}}">
+                    edit
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="exampleModal{{loop.index}}" tabindex="-1" role="dialog"
+                    aria-labelledby="exampleModalLabel{{loop.indexs}}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel{{loop.index}}">update {{book.title}}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="{{url_for('book.update')}}" method="post">
+                                    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+                                    <div class="form-group">
+                                        <label for="title">Title</label>
+                                        <input type="text" class="form-control" name="title" autofocus id="title"
+                                            value="{{request.form['title'] or book['title']}}">
+
+                                    </div>
+                                    <input type="hidden" name="id" value="{{book['id']}}">
+                                    <div class="form-group">
+                                        <label for="price">Price</label>
+                                        <input type="text" class="form-control" name="price" inputmode="numeric"
+                                            id="price" value="{{request.form['price'] or book['price']}}">
+
+                                    </div>
+                                    <div class="form-group">
+                                        <button class="btn btn-primary">save</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+            </td>
+
+        </tr>
+        {% elif g.user['role']=='staff' and book['by']==g.user['id']%}
+        <tr>
+            <th scope="row">{{loop.index}}</th>
+            <td>{{book.title}}</td>
+            <td>
+
+                <form action="{{url_for('book.delete')}}" class="d-inline-block" method="post">
+                    <input type="hidden" name="id" value="{{book['id']}}">
+                    <input type="hidden" name="title" value="{{book['title']}}">
+                    <button class="btn btn-primary">delete</button>
+
+                </form> |
+
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-toggle="modal"
+                    data-target="#exampleModal{{loop.index}}">
+                    edit
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="exampleModal{{loop.index}}" tabindex="-1" role="dialog"
+                    aria-labelledby="exampleModalLabel{{loop.indexs}}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel{{loop.index}}">update {{book.title}}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="{{url_for('book.update')}}" method="post">
+
+                                    <div class="form-group">
+                                        <label for="title">Title</label>
+                                        <input type="text" class="form-control" name="title" autofocus id="title"
+                                            value="{{request.form['title'] or book['title']}}">
+
+                                    </div>
+                                    <input type="hidden" name="id" value="{{book['id']}}">
+                                    <div class="form-group">
+                                        <label for="price">Price</label>
+                                        <input type="text" class="form-control" name="price" inputmode="numeric"
+                                            id="price" value="{{request.form['price'] or book['price']}}">
+
+                                    </div>
+                                    <div class="form-group">
+                                        <button class="btn btn-primary">save</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+            </td>
+
+        </tr>
+
+
+
+
+
+        {% endif %}
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+</div>
+{% endblock main %}

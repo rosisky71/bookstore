@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*css reset*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+:root {
+    --DARK-BACKGROUND: #121212;
+    --LIGHT-COLOR: rgb(255, 100, 120);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/*end reset*/
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(1rem, 1.5rem, 2vh);
+}
+
+
+header,
+footer {
+    position: sticky;
+    background-color: rgb(0, 9, 9);
+
+}
+
+header {
+    top: 0;
+    z-index: 1;
+
+}
+
+nav a,
+nav a:visited {
+    color: azure;
+}
+
+nav :is(a:active, a:focus, a:hover) {
+    filter: brightness(150%);
+}
+
+
+main {
+    flex-grow: 1;
+    padding: 0.5rem;
+
+}
+
+main h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+
+footer {
+    bottom: 0;
+    padding: 0.5rem;
+}
+
+.pagination li {
+    padding: 10px;
+}
+
+
+
+@media screen and (min-width:576px) {
+    main {
+        padding: 1rem 3rem;
+
+
+
+    }
+
+
+}
+
+@media screen and (max-width:576px) {
+    #dashboard ul li a {
+        font-size: 13px;
+
+    }
+
+    .dashboard_content {
+        font-size: 13px;
+    }
+
+    .dashboard_content h2 {
+        font-size: 1.3rem;
+    }
+
+    .dashboard_content h3 {
+        font-size: 1.1rem;
+    }
+
+
+    .account {
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+}
+
+
+@media screen and (min-width:900px) {
+    .main {
+        width: max(800px, 1000px);
+        margin: 0 auto;
+
+    }
+}

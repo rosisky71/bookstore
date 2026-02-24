@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+login
+
+{% endblock title %}
+
+{% block nav %}
+
+{% endblock nav %}
+
+{% block main %}
+<h1 class="text-primary pb-3">LOGIN</h1>
+<div>
+    {% with messages = get_flashed_messages()%}
+    {% if messages %}
+    {% for message in messages %}
+    <h6 class="text-danger">{{message}}</h6>
+
+    {% endfor %}
+
+
+    {% endif %}
+    {%endwith%}
+</div>
+
+
+<form action="{{url_for('auth.login')}}" method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <p>Don't have an account? <a href="{{url_for('auth.register')}}">register</a></p>
+
+    <div class="form-group">
+        <label for="useremail">Username/email</label>
+        <input type="text" class="form-control" name="useremail" autofocus id="useremail" placeholder="username/email">
+    </div>
+    <div class="form-group">
+        <label for="passord">passord</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="password">
+    </div>
+    <div class="form-group">
+        {% if next %}
+        <input type="hidden" name="next" value="{{next}}">
+
+        {% endif %}
+        <button class="btn btn-danger">login</button>
+    </div>
+
+</form>
+
+{% endblock main %}
+<h1>REGISTER</h1>

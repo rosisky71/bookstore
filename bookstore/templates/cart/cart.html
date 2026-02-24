@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}
+cart
+
+{% endblock title %}
+
+{% block main %}
+<div class="container mt-5">
+    <h2 class="mb-4">Your Shopping Cart</h2>
+
+    {% if cart %}
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Product</th>
+
+                    <th scope="col">Name</th>
+
+                    <th scope="col">Price</th>
+
+                    <th scope="col">Quantity</th>
+
+                    <th scope="col">Total</th>
+
+                    <th scope="col">Action</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in cart %}
+                <tr>
+
+                    <td><img src="{{url_for('static',filename='uploads/'+item['image'])}}" alt="{{item['title']}}"
+                            class="img-fluid" style="width: 100px;"></td>
+
+                    <td>{{item['title']}}</td>
+
+                    <td>${{"%.2f"|format(item['price'])}}</td>
+
+                    <td>
+                        <form method="post" class="d-inline-block add-reduce-cart">
+                            <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+                            <input type="hidden" name="id" value="{{item['bid']}}">
+                            <input type="hidden" name="quantity" value="1">
+                            <div class="input-group">
+
+                                <div class="input-group-prepend">
+
+                                    <button class="btn btn-outline-secondary " type="submit"
+                                        data-action="{{url_for('cart.reduce_item')}}">-</button>
+                                </div>
+
+                                <input type="text" class="form-control quantity" value="{{item['quantity']}}"
+                                    style="width: 50px;" readonly>
+
+                                <div class="input-group-append">
+
+                                    <button class="btn btn-outline-secondary add" type="submit"
+                                        data-action="/cart/add">+</button>
+
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </td>
+
+                    <td>{{'%.2f'|format(item['amount'])}}</td>
+
+                    <td>
+                        <form action="{{url_for('cart.remove_item')}}" method="post" class="d-inline"
+                            class="remove-cart-item">
+                            <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+                            <input type="hidden" name="bid" value="{{item['bid']}}" inputmode="number">
+                            <button class="btn btn-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">
+                        <form action="{{url_for('cart.clear_cart')}}" method="post" style="display:inline">
+                            <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+                            <button class="btn btn-danger">clear cart</button>
+                        </form>
+                        <a href="{{url_for('cart.check_out')}}" class="btn btn-md btn-danger">checkout</a>
+
+                    </td>
+                    <td colspan="3">
+                        <h4>Total: $
+                            {{'%.2f'|format(subtotal)}}</h4>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+    <!-- <div class="d-flex justify-content-between">
+        <h4>Total: $
+            {{'%.2f'|format(subtotal)}}</h4>
+
+    </div> -->
+
+    {% else %}
+    <h4 class=" text-dange">empty cart</h4>
+
+    {% endif %}
+</div>
+
+
+
+{% endblock main %}

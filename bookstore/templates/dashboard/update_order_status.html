@@ -1,0 +1,62 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+update order status
+
+{% endblock title %}
+
+
+{% block content %}
+
+<h3 class="mt-4">Order #{{order_id}}</h2>
+    <table class="table">
+        <thead>
+
+            <th>Order item #</th>
+            <th>title</th>
+            <th>price</th>
+            <th>quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for item in order_items %}
+            <tr>
+                <td>#{{item['bid']}}</td>
+                <td>{{item['title']}}</td>
+                <td>${{'%.2f'|format(item['price'])}}</td>
+                <td>{{item['quantity']}}</td>
+
+
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+    <h5>Customer Information</h5>
+    <div class="row">
+        <div class="col-3 text-end:">Name</div>
+        <div class="col-9">{{order_info['name']}}</div>
+        <div class="col-3 text-end:">Email</div>
+        <div class="col-9">{{order_info['email']}}</div>
+        <div class="col-3 text-end:">Address</div>
+        <div class="col-9">
+            <address>{{order_info['address']}}</address>
+        </div>
+    </div>
+
+    <form action="{{url_for('dashboard.update_order_status',id=order_id)}}" method="post">
+        <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+        <div class="form-group">
+            <label for="#order_status">Order Status</label>
+            <select name="order_status" class="form-control" id="order_status">
+                <option value="pending">Pending</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-danger">update</button>
+        </div>
+    </form>
+    {% endblock %}

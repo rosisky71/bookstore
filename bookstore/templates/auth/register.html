@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+register
+
+{% endblock title %}
+
+{% block nav %}
+
+{% endblock nav %}
+
+{% block main %}
+<h1 class="text-primary pb-3">REGISTER</h1>
+<div>
+    {% with messages = get_flashed_messages()%}
+    {% if messages %}
+    {% for message in messages %}
+    <h6 class="text-danger">{{message}}</h6>
+
+    {% endfor %}
+
+
+    {% endif %}
+    {%endwith%}
+</div>
+
+<form action="{{url_for('auth.register')}}" method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <p>Already have an account? <a href="{{url_for('auth.login')}}">login</a></p>
+
+
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" class="form-control" name="username" id="username" placeholder="username">
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="example@mail.com">
+    </div>
+    <div class="form-group">
+        <label for="password">password</label>
+        <input type="password" class="form-control" id="password" name="password">
+    </div>
+    <div class="form-group">
+        <label for="confirmPassword">confirm password</label>
+        <input type="confirmPassword" class="form-control" id="confirmPassword" name="confirmPassword"
+            placeholder="confirm password">
+    </div>
+    <div class="form-group">
+        <button class="btn btn-primary">register</button>
+    </div>
+
+</form>
+
+{% endblock main %}
+<h1>REGISTER</h1>

@@ -1,0 +1,44 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+dashboard
+
+{% endblock title %}
+
+
+{% block content %}
+
+<h2 class="mt-4">Dashboard</h2>
+<p class="text-success text-center">{% if message %}
+    {{message}}
+
+    {% endif %}</p>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Total Orders</h5>
+                <p class="fs-3">{% if total_orders %}
+                    {{total_orders}}
+                    {% else %}
+                    0
+
+                    {% endif %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <p class="fs-3">{% if pending %}
+                    {{pending}}
+
+                    {% endif %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
